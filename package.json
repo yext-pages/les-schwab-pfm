@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "SECTION_LIBRARY_REVISION_ID=local pages dev",
     "prod": "pages prod",
-    "build": "pages build",
+    "build": "SECTION_LIBRARY_REVISION_ID=${SECTION_LIBRARY_REVISION_ID:-local} pages build",
     "i18n:prepare": "yextve i18n prepare",
     "i18n:finalize": "yextve i18n finalize",
     "lint": "oxlint --react-plugin --deny-warnings .",

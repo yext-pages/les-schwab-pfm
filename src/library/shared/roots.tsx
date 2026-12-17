@@ -5,6 +5,8 @@ export const rootAllowedComponents = [
   "BannerSection",
   "ExpandedHeader",
   "ExpandedFooter",
+  "Header",
+  "Footer",
   "MainContent",
   "CustomCodeSection",
 ];
