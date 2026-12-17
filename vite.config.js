@@ -1,13 +1,15 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import yextSSG from "@yext/pages/vite-plugin";
 import { yextVisualEditorPlugin } from "@yext/visual-editor/plugin";
-import { compareScreenshot } from "./src/testing/compareScreenshot.ts";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 const isVitest = Boolean(process.env.VITEST);
+const stagingEnv = loadEnv("development", process.cwd(), "LES_SCHWAB_STAGING_");
+const stagingUsername = stagingEnv.LES_SCHWAB_STAGING_USERNAME;
+const stagingPassword = stagingEnv.LES_SCHWAB_STAGING_PASSWORD;
 /** Used to load the combined translations in tests */
 const sectionLibraryI18nModule = "virtual:section-library-i18n";
 
@@ -40,6 +42,19 @@ const cssStubPlugin = {
 };
 
 export default defineConfig({
+  server: {
+    proxy: {
+      "^/__les-schwab-storefront$": {
+        target: "https://staging.lesschwab.com",
+        changeOrigin: true,
+        rewrite: () => "/yext.html",
+        auth:
+          stagingUsername && stagingPassword
+            ? `${stagingUsername}:${stagingPassword}`
+            : undefined,
+      },
+    },
+  },
   define: {
     __VISUAL_EDITOR_TEST__: JSON.stringify(isVitest),
   },
@@ -91,7 +106,11 @@ export default defineConfig({
       headless: true,
       screenshotFailures: false,
       commands: {
-        compareScreenshot,
+        async compareScreenshot(...args) {
+          const { compareScreenshot } =
+            await import("./src/testing/compareScreenshot.ts");
+          return compareScreenshot(...args);
+        },
       },
     },
   },
