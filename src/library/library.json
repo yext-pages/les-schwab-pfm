@@ -1,34 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "yext_standard-library",
-  "displayName": "Standard Library",
-  "description": "The original Pages for Marketers sections.",
+  "id": "les-schwab-standard-library",
+  "displayName": "Les Schwab Forked Standard Library",
+  "description": "Forked Standard Library for Custom AJAX Header/Footer",
   "locales": [
-    "cs",
-    "da",
-    "de",
-    "en",
-    "en-GB",
-    "es",
-    "et",
-    "fi",
-    "fr",
-    "hr",
-    "hu",
-    "it",
-    "ja",
-    "lt",
-    "lv",
-    "nb",
-    "nl",
-    "pl",
-    "pt",
-    "ro",
-    "sk",
-    "sv",
-    "tr",
-    "zh",
-    "zh-TW"
+    "en"
   ],
   "features": ["INTENT_PAGE_GENERATION"]
 }
