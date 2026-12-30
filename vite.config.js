@@ -45,7 +45,7 @@ export default defineConfig({
   server: {
     proxy: {
       "^/__les-schwab-storefront$": {
-        target: "https://staging.lesschwab.com",
+        target: "https://www.lesschwab.com",
         changeOrigin: true,
         rewrite: () => "/yext.html",
         auth:

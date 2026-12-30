@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const storefrontUrl = "https://staging.lesschwab.com/yext.html";
+const storefrontUrl = "https://www.lesschwab.com/yext.html";
 const splitComment = "YEXT SPLIT HERE";
 
 type StorefrontMarkup = {
